@@ -1,11 +1,11 @@
 # Provisioning a Server (LNPP Stack)
-The following write up is to help explain what all needs to be done to provision a server for the website to work. These operations are done directly on the server OS as this was the route we've opted to go for performance and the likelyhood of only having to do this once. Docker is an alterative solution and would be simpler to maintain however would result in more memory consumption on the server and possibly more monitary and performance costs.
+The following write up is to help explain what all needs to be done to provision a server for the website to work. These operations are done directly on the server OS as this was the route we've opted to go for performance and the likelihood of only having to do this once. Docker is an alternative solution and would be simpler to maintain however would result in more memory consumption on the server and possibly more monetary and performance costs.
 
-The operations provided are not all encomprassing, merely what I've written down as the large strokes. There are likely many details such as permissions or smaller dependencies that are not part of my notes that were used in order to provision the server. Knowledge of linux and dev ops is expected. Searching for tutorials on how to set up any of the mentioned services should have significant overlap with the operations below.
+The operations provided are not all encompassing, merely what I've written down as the large strokes. There are likely many details such as permissions or smaller dependencies that are not part of my notes that were used in order to provision the server. Knowledge of linux and dev ops is expected. Searching for tutorials on how to set up any of the mentioned services should have significant overlap with the operations below.
 
-At any time, [reference laravel docs](https://laravel.com/docs/deployment) for help.
+At any time, [reference Laravel docs](https://laravel.com/docs/deployment) for help.
 
-Finally, the instructions below are using `vi` for the terminal editor as it is my preference and installed by default for most linux distrobutions. If you're unfamiliar with this, simply subsitute for your terminal editor of choice in the commands where `vi` is used. If you accidentally get stuck in `vi` exit by hitting escape and type `:q!` and hit enter. Be happy knowing you're a meme.
+Finally, the instructions below are using `vi` for the terminal editor as it is my preference and installed by default for most linux distributions. If you're unfamiliar with this, simply substitute for your terminal editor of choice in the commands where `vi` is used. If you accidentally get stuck in `vi` exit by hitting escape and type `:q!` and hit enter. Be happy knowing you're a meme.
 
 ## Overview
  - [Server Provider](#server-provider)
@@ -19,7 +19,7 @@ Finally, the instructions below are using `vi` for the terminal editor as it is 
 - [Laravel](#laravel)
 
 ## Server Provider
-Any server provide should be fine as long as they can spin up a linux distrobution. We are using Ubuntu as our linux distro. Comands will obviously change should we deploy on a different distro. Do not select any stacks or premade configurations as many of those do not align with our planned provision and they accomplish what the operations in this document specify. Building from them is likely to lead to more conflicts.
+Any server provide should be fine as long as they can spin up a linux distribution. We are using Ubuntu as our linux distro. Commands will obviously change should we deploy on a different distro. Do not select any stacks or premade configurations as many of those do not align with our planned provision and they accomplish what the operations in this document specify. Building from them is likely to lead to more conflicts.
 
 ## Firewall
 We are using `ufw` for the firewall. This will block ports of incoming requests to the server. We want to white list which ports we allow connections on.
@@ -98,9 +98,9 @@ psql=# \conninfo
 psql=# \exit
 ```
 
-The username and password should be noted and put in the laravel `.env` file.
+The username and password should be noted and put in the Laravel `.env` file.
 ### NGINX
-We are using nginx for our web server. It is easily configurable for multiple sites and in my opinion is cleaner and easier.
+We are using Nginx for our web server. It is easily configurable for multiple sites and in my opinion is cleaner and easier.
 
 #### Remove Apache
 When I did our provisioning, `apache` was already installed. I decided to remove it to save server space and confusion.
@@ -211,7 +211,7 @@ sudo systemctl status meilisearch.service
 The documentation suggest a loop back with nginx however we won't be making calls to it outside of our backend so we don't need to do this.
 
 ### Laravel
-Our Laravel application should be setup from out deployment script in `.github/workflows/deploy-application.yml` in the repo. The deployment script overwrites `.env` values from github secrets. In addition, the afterhooks cache our configurations and any `.env` file values won't be read. Ideally the `.env` is very similar to `.env.example` so you can quickly tell what is required.
+Our Laravel application should be setup from out deployment script in `.github/workflows/deploy-application.yml` in the repo. The deployment script overwrites `.env` values from github secrets. In addition, the after hooks cache our configurations and any `.env` file values won't be read. Ideally the `.env` is very similar to `.env.example` so you can quickly tell what is required.
 
 Just make sure that the `.env` is set properly in github secrets with:
 - `DB_DRIVER=psql`
